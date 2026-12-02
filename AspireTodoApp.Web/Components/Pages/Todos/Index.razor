@@ -61,10 +61,17 @@ else
 
     private async Task ConfirmDelete(long id)
     {
-        bool confirmed = await Js.InvokeAsync<bool>("confirm", "本当に削除しますか？");
-        if (confirmed)
+        try
         {
-            await DeleteTodoItem(id);
+            bool confirmed = await Js.InvokeAsync<bool>("confirm", "本当に削除しますか？");
+            if (confirmed)
+            {
+                await DeleteTodoItem(id);
+            }
+        }
+        catch (JSException)
+        {
+            _statusMessage = "確認ダイアログの表示に失敗しました。";
         }
     }
 

@@ -6,18 +6,18 @@ var postgresdb = postgres.AddDatabase("postgresdb");
 
 var cache = builder.AddRedis("cache");
 
-var apiService = builder.AddProject<Projects.AspireTodoApp_ApiService>("apiservice")
+var apiService = builder.AddDotnetProject("apiservice", "../AspireTodoApp.ApiService/AspireTodoApp.ApiService.csproj")
     .WithReference(postgresdb)
     .WaitFor(postgresdb);
 
-builder.AddProject<Projects.AspireTodoApp_Web>("webfrontend")
+builder.AddDotnetProject("webfrontend", "../AspireTodoApp.Web/AspireTodoApp.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithReference(cache)
     .WaitFor(cache)
     .WithReference(apiService)
     .WaitFor(apiService);
 
-builder.AddProject<Projects.AspireTodoApp_MigrationService>("migrations")
+builder.AddDotnetProject("migrations", "../AspireTodoApp.MigrationService/AspireTodoApp.MigrationService.csproj")
     .WithReference(postgresdb)
     .WaitFor(postgresdb);
 
